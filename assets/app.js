@@ -109,7 +109,7 @@ async function startCity() {
   const w = pool.slice(0, 11); slotsData = [{ w: 540, h: 960, draw: bill }, ...w.map(x => ({ work: x, w: x.w, h: x.h, poster: `${base}media/${x.id}.jpg`, loop: x.loop === false ? null : `${base}media/${x.id}-loop.mp4` }))];
   while (slotsData.length < 6 && w.length) slotsData.push({ ...slotsData[1 + (slotsData.length - 1) % w.length], again: true });
   const small = Math.min(screen.width, screen.height) < 820;
-  city = window.city = createCity({ host: stage, slots: slotsData, logo: { letters: LOGO }, lowPower: small, rtl: () => document.documentElement.dir === 'rtl', shift: () => stage.clientWidth / stage.clientHeight < .8 ? [0, .272] : [document.documentElement.dir === 'rtl' ? .06 : -.06, .13],
+  city = window.city = createCity({ host: stage, slots: slotsData, logo: { letters: LOGO }, lowPower: small, rtl: () => document.documentElement.dir === 'rtl', shift: () => stage.clientWidth / stage.clientHeight < .8 ? [0, .292] : [document.documentElement.dir === 'rtl' ? .06 : -.06, .13],
     onReady: () => stage.classList.add('live'), onArrive: (i, n) => { seenN = n; card(); }, onLeave: () => card() });
   if (calm) { city.still(.016, 2); stage.classList.add('live'); } else watchStage();
 }
