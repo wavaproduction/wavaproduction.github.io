@@ -63,6 +63,7 @@ function strip() {
 }
 function services() {
   const X = T[lang], out = (href, cls, txt) => { const a = el('a', cls, txt); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
+  $('places').replaceChildren(...X.place.map(([n, h, l, topic]) => { const d = el('div', 'place'), u = el('ul'), b = out(wa('svc', { title: topic }), 'btn', X.ask); b.setAttribute('aria-label', `${X.ask}: ${topic}`); u.append(...l.map(i => el('li', '', i))); d.append(el('h3', '', n), el('p', '', h), u, b); return d; }));
   $('svc').replaceChildren(...X.svc.map(([n, d]) => { const li = el('li'), a = out(wa('svc', { title: n }), 'btn', X.ask); a.setAttribute('aria-label', `${X.ask}: ${n}`); li.append(el('h3', '', n), el('p', '', d), a); return li; }));
   $('spec').replaceChildren(...X.spec.map(([n, d]) => { const v = el('div'); v.append(el('dt', '', n), el('dd', '', d)); return v; }));
   const was = [...$('faq').children].map(d => d.open); $('faq').replaceChildren(...X.faq.map(([q, a], i) => { const d = el('details'); d.open = was.length ? was[i] : !i; d.append(el('summary', '', q), el('p', '', a)); return d; }));
