@@ -59,7 +59,7 @@ function living() {
 }
 function strip() {
   const gid = u => (String(u).match(/gallery\/(\d+)/) || [])[1] || u, known = new Set(D.works.map(w => w.behance && gid(w.behance)).filter(Boolean)); const items = feed.filter(f => !f.hidden && !known.has(gid(f.url))).slice(0, 14); $('feed').hidden = !items.length;
-  $('strip').replaceChildren(...items.map(f => { const a = el('a'); a.href = f.url; a.target = '_blank'; a.rel = 'noopener'; const im = el('img'); im.src = /^https?:/.test(f.cover) ? f.cover : base + f.cover; im.alt = ''; im.loading = 'lazy'; im.onerror = () => a.remove(); a.append(im, el('span', '', f.title)); return a; }));
+  $('strip').replaceChildren(...items.map(f => { const a = el('a'); a.href = f.url; a.target = '_blank'; a.rel = 'noopener'; const im = el('img'); im.src = /^https?:/.test(f.cover) ? f.cover : base + f.cover; im.alt = ''; im.loading = 'lazy'; im.onerror = () => a.remove(); a.append(im, el('span', '', String(f.title).replace(/^\s*artex[^|–-]*[|–-]\s*/i, ''))); return a; }));
 }
 function services() {
   const X = T[lang], out = (href, cls, txt) => { const a = el('a', cls, txt); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
