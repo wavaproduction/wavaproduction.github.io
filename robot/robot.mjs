@@ -13,7 +13,7 @@ const gid = u => (String(u).match(/gallery\/(\d+)/) || [])[1] || u;
 const get = async u => { const r = await fetch(u, { headers: { 'User-Agent': 'WAVA Studio/1.0 (portfolio sync)' } }); if (!r.ok) throw new Error(`${u}: ${r.status}`); return r; };
 
 async function run() {
-  const items = parse(await (await get(`${FEED}?username=${USER}`)).text()); console.log(items.length, 'projects in the feed');
+  const res = await get(`${FEED}?username=${USER}`), xml = await res.text(), items = parse(xml); console.log(items.length, 'projects in the feed'); if (!items.length) console.log('Behance answered', res.status, res.headers.get('content-type'), xml.length, 'bytes:', xml.replace(/\s+/g, ' ').slice(0, 300));
   const branch = (await call('GET', '')).default_branch, head = (await call('GET', `/git/ref/heads/${branch}`)).object.sha, commit = await call('GET', `/git/commits/${head}`), read = p => call('GET', `/contents/${p}?ref=${head}`, null, true);
   const feed = JSON.parse(await read('data/behance.json')), works = JSON.parse(await read('data/works.json')).works, known = new Set([...feed.map(f => gid(f.url)), ...works.map(w => gid(w.behance))]), fresh = items.filter(i => !known.has(i.id)), tree = []; let renamed = 0;
   for (const i of items) { const f = feed.find(x => gid(x.url) === i.id); if (f && (f.title !== i.title || f.url !== i.url)) { f.title = i.title; f.url = i.url; renamed++; } } // he renamed a project on Behance
