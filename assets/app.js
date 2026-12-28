@@ -33,7 +33,7 @@ function chips() {
 }
 function choose(s, go) {
   filter = s; all = false; chips(); grid(); const b = $('filters').querySelector('[aria-pressed=true]'), box = $('filters'); if (b) box.scrollTo({ left: b.offsetLeft - (box.clientWidth - b.offsetWidth) / 2, behavior: calm || go ? 'auto' : 'smooth' });
-  if (go) scrollTo(0, scrollY + $('work').querySelector('h2').getBoundingClientRect().top - 92); else if (!me) history.replaceState(history.state, '', s === 'all' ? location.pathname + location.search : '#' + doorOf(s));
+  if (go) scrollTo({ top: scrollY + $('work').querySelector('h2').getBoundingClientRect().top - 92, behavior: 'instant' }); else if (!me) history.replaceState(history.state, '', s === 'all' ? location.pathname + location.search : '#' + doorOf(s));
 }
 function grid() {
   list = D.works.filter(w => inSector(w, filter)); if (filter === 'all' && me && !['all', 'agency'].includes(me.sector)) list = [...list.filter(w => inSector(w, me.sector)), ...list.filter(w => !inSector(w, me.sector))];
