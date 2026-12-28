@@ -20,7 +20,7 @@ function words() {
   document.querySelectorAll('[data-wa]').forEach(a => { a.href = wa(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
   $('exit').setAttribute('aria-label', t('exit')); $('pClose').setAttribute('aria-label', t('close'));
-  document.title = me ? `WAVA × ${me.name}` : 'WAVA Production';
+  document.title = me ? `WAVA × ${me.name}` : 'WAVA Production, content marketing and video';
   chips(); grid(); strip(); services(); roll(); links(); if (city) { slotsData.forEach((s, i) => s.draw && city.redraw(i)); card(); } if (cur >= 0) say();
 }
 document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { lang = b.dataset.lang; try { localStorage.setItem('wava-lang', lang); } catch { } words(); });
@@ -158,5 +158,5 @@ words();
 try { [D, feed] = await Promise.all([get('data/works.json'), get('data/behance.json').catch(() => [])]); } catch (e) { console.error(e); }
 words();
 { const f = DOORS[location.hash.slice(1)]; if (f && D.works.some(w => inSector(w, f))) choose(f, true); }
-{ const j = el('script'); j.type = 'application/ld+json'; j.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'WAVA Production', url: base, image: base + 'assets/share.jpg', logo: base + 'assets/icon-512.png', telephone: '+' + D.whatsapp, address: { '@type': 'PostalAddress', addressCountry: 'DZ' }, areaServed: 'Worldwide', knowsLanguage: ['ar', 'fr', 'en'], sameAs: [D.instagram, D.behance].filter(Boolean), makesOffer: T.en.svc.map(([n, d]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: n, description: d } })) }); document.head.append(j); }
+{ const j = el('script'); j.type = 'application/ld+json'; j.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'WAVA Production', url: base, image: base + 'assets/share.jpg', logo: base + 'assets/icon-512.png', telephone: '+' + D.whatsapp, address: { '@type': 'PostalAddress', addressLocality: 'Sidi Bel Abbès', addressCountry: 'DZ' }, areaServed: ['Sidi Bel Abbès', 'Oran', 'Algeria', 'Worldwide'], knowsLanguage: ['ar-DZ', 'ar', 'fr', 'en'], sameAs: [D.instagram, D.behance].filter(Boolean), makesOffer: T.en.svc.map(([n, d]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: n, description: d } })) }); document.head.append(j); }
 (window.requestIdleCallback || setTimeout)(() => startCity().catch(e => { console.warn('city off', e); $('drive').hidden = true; }), { timeout: 1200 });
