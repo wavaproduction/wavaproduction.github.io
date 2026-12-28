@@ -1,0 +1,22 @@
+# Follows Behance from the cloud, every four hours. No computer and no subscription needed.
+name: Behance
+on:
+  schedule:
+    - cron: '23 */4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: site
+jobs:
+  follow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - run: |
+          curl -sfL -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github.raw" "https://api.github.com/repos/$REPO/contents/robot/robot.mjs" -o robot.mjs
+          node robot.mjs
