@@ -20,6 +20,16 @@ export const FIRST = {
     fr: 'Bonjour {name}, je réalise des vidéos courtes qui font comprendre un produit du premier coup. J’ai préparé une page pour vous avec des exemples :\n{link}\n\nQu’est-ce que les gens comprennent le plus souvent mal dans ce que vous vendez ?\n\nAbdeldjalil, WAVA Production',
     ar: 'السلام عليكم {name}، أصنع فيديوهات قصيرة تجعل الناس يفهمون المنتج من أول مشاهدة. جهّزت لكم صفحة فيها أمثلة:\n{link}\n\nما أكثر شيء يُساء فهمه عمّا تبيعون؟\n\nعبد الجليل، WAVA Production'
   },
+  shops: {
+    en: 'Hello {name}, I make videos for shops and online stores: the product in use, a clear offer, and where to order. I prepared a page for you with examples:\n{link}\n\nWhich product would you like people to order more often?\n\nAbdeldjalil, WAVA Production',
+    fr: 'Bonjour {name}, je réalise des vidéos pour des boutiques et des sites de vente : le produit en situation, une offre claire et où commander. J’ai préparé une page pour vous avec des exemples :\n{link}\n\nQuel produit aimeriez-vous que l’on commande plus souvent ?\n\nAbdeldjalil, WAVA Production',
+    ar: 'السلام عليكم {name}، أصنع فيديوهات للمتاجر ومواقع البيع: المنتج أثناء استعماله وعرض واضح ومكان الطلب. جهّزت لكم صفحة فيها أمثلة:\n{link}\n\nما المنتج الذي تريدون أن يزيد الطلب عليه؟\n\nعبد الجليل، WAVA Production'
+  },
+  build: {
+    en: 'Hello {name}, I make videos for construction and real estate companies: the site, the finished place, and the details that justify the price. I prepared a page for you with examples:\n{link}\n\nWhich project do you want people to see first?\n\nAbdeldjalil, WAVA Production',
+    fr: 'Bonjour {name}, je réalise des vidéos pour des entreprises de construction et d’immobilier : le chantier, le lieu fini et les détails qui justifient le prix. J’ai préparé une page pour vous avec des exemples :\n{link}\n\nQuel projet voulez-vous montrer en premier ?\n\nAbdeldjalil, WAVA Production',
+    ar: 'السلام عليكم {name}، أصنع فيديوهات لشركات البناء والعقار: الورشة والمكان بعد اكتماله والتفاصيل التي تبرّر السعر. جهّزت لكم صفحة فيها أمثلة:\n{link}\n\nما المشروع الذي تريدون أن يراه الناس أولاً؟\n\nعبد الجليل، WAVA Production'
+  },
   agency: {
     en: 'Hello {name}, I imagine your busiest weeks are the ones with the most videos to edit. That is the part we take: vertical edits, captions in English, French and Arabic, and motion design, delivered under your name. I prepared a page that shows our level:\n{link}\n\nSend me the footage of one current client and I will edit a first video free of charge, so that you can judge for yourself.\n\nAbdeldjalil, WAVA Production',
     fr: 'Bonjour {name}, j’imagine que vos semaines les plus chargées sont celles où il y a le plus de vidéos à monter. C’est la partie que nous prenons : montage vertical, sous-titres en français, anglais et arabe, motion design, livrés sous votre nom. J’ai préparé une page qui montre notre niveau :\n{link}\n\nEnvoyez-moi les rushes d’un client actuel et je monte une première vidéo gratuitement, pour que vous puissiez juger par vous-même.\n\nAbdeldjalil, WAVA Production',

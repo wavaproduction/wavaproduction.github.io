@@ -1,9 +1,10 @@
 // The client desk. Everything he writes here stays on this device.
-import { makeLink, SECTORS } from '../assets/link.js';
+import { makeLink, DOORS } from '../assets/link.js';
 import { MSG, REPLIES, BLANKS, fill, textOf } from './messages.js';
 
 const KEY = 'wava-clients', DAY = 864e5, GOAL = 3;
-const SEC = { dental: 'أسنان وعيادات', training: 'دورات ومدارس', travel: 'سفر', brands: 'علامة تجارية', agency: 'وكالة تسويق', all: 'مجال آخر' };
+const SEC = { dental: 'أسنان وعيادات', training: 'مدارس ودورات', shops: 'متجر أو تجارة إلكترونية', build: 'بناء وعقار', travel: 'سفر', brands: 'شركة أو خدمات', agency: 'وكالة تسويق', all: 'مجال آخر' };
+const ROOMS = { dental: 'أطباء الأسنان والعيادات', training: 'المدارس والدورات', shops: 'التجارة الإلكترونية والمتاجر', build: 'البناء والعقار', travel: 'السفر', brands: 'الشركات والخدمات', podcast: 'البودكاست', motion: 'موشن ديزاين' };
 const LNG = { en: 'English', fr: 'Français', ar: 'العربية' };
 const view = document.getElementById('view'), toastBox = document.getElementById('toast');
 let db = load(), base = new URL('..', location.href).href.replace(/[?#].*$/, ''), draft = { name: '', sector: 'dental', lang: 'fr', contact: '' }, undo = null, tt = 0;
@@ -93,13 +94,21 @@ function messages(key) {
   return [h('h1', {}, 'الرسائل'), h('p', { class: 'lead' }, 'لكل موقف رسالة جاهزة بثلاث لغات.'), h('ul', { class: 'list' }, Object.entries(MSG).map(([k, m]) => h('li', {}, h('a', { href: '#messages/' + k }, h('b', {}, m.label), h('span', {}, m.when)))))];
 }
 
+/* ---------- links ready to share ---------- */
+let counts = null;
+function links() {
+  const row = (name, url, n) => h('li', { class: 'room' }, h('b', {}, name), h('span', {}, n ? count(n, 'فيديو واحد', 'فيديوهان', 'فيديوهات', 'فيديو') : ''), h('div', { class: 'row' }, h('button', { type: 'button', on: { click: () => copy(url, 'نُسخ الرابط.') } }, 'انسخ الرابط'), h('a', { class: 'send', href: 'https://wa.me/?text=' + encodeURIComponent(url), target: '_blank', rel: 'noopener' }, 'أرسله على واتساب')));
+  const rooms = Object.entries(DOORS).filter(([, f]) => !counts || counts[f]);
+  return [h('h1', {}, 'روابط جاهزة'), h('p', { class: 'lead' }, 'كل رابط يفتح الموقع على فيديوهات مجال واحد فقط.'), h('ul', { class: 'list' }, row('الموقع كله', base, counts?.all), ...rooms.map(([slug, f]) => row(ROOMS[f], base + '#' + slug, counts?.[f])))];
+}
+
 /* ---------- moving around ---------- */
 function go(top = true) {
-  const [a, b, c] = location.hash.slice(1).split('/'); const page = a === 'clients' ? clients() : a === 'client' ? client(b, c) : a === 'messages' ? messages(b) : today();
+  const [a, b, c] = location.hash.slice(1).split('/'); const page = a === 'clients' ? clients() : a === 'client' ? client(b, c) : a === 'messages' ? messages(b) : a === 'links' ? links() : today();
   view.replaceChildren(...page.filter(Boolean)); const tab = a === 'client' ? 'clients' : a || 'today'; document.querySelectorAll('#nav a').forEach(x => x.getAttribute('href') === '#' + tab ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current')); if (top) scrollTo(0, 0);
 }
 addEventListener('hashchange', () => go()); addEventListener('storage', () => { db = load(); go(false); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !document.activeElement?.matches('input,textarea')) { db = load(); go(false); } });
 go();
-fetch('../data/works.json').then(r => r.json()).then(d => { if (d.site && !/^https?:$/.test(location.protocol)) { base = d.site; go(false); } }).catch(() => { });
+fetch('../data/works.json').then(r => r.json()).then(d => { if (d.site && !/^https?:$/.test(location.protocol)) base = d.site; counts = { all: d.works.length }; d.works.forEach(w => (w.sectors || []).forEach(f => { counts[f] = (counts[f] || 0) + 1; })); if (!document.activeElement?.matches('input,textarea')) go(false); }).catch(() => { });
 navigator.storage?.persist?.();

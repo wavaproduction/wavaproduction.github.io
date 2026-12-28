@@ -1,5 +1,9 @@
 // Personal links: https://site/#dr-lina/dental/fr/<name>. Nothing about the client is stored on the site.
-export const SECTORS = ['dental', 'training', 'travel', 'brands', 'motion', 'agency', 'all'];
+export const FIELDS = ['dental', 'training', 'shops', 'build', 'travel', 'brands', 'podcast', 'motion'];
+export const SECTORS = [...FIELDS, 'agency', 'all'];
+// Direct links to one field: https://site/#dentists
+export const DOORS = { dentists: 'dental', schools: 'training', shops: 'shops', construction: 'build', travel: 'travel', companies: 'brands', podcasts: 'podcast', motion: 'motion' };
+export const doorOf = f => Object.keys(DOORS).find(k => DOORS[k] === f) || '';
 const enc = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const dec = s => { try { return new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))); } catch { return ''; } };
 const MAP = { 'ا': 'a', 'أ': 'a', 'إ': 'i', 'آ': 'a', 'ب': 'b', 'ت': 't', 'ث': 'th', 'ج': 'dj', 'ح': 'h', 'خ': 'kh', 'د': 'd', 'ذ': 'd', 'ر': 'r', 'ز': 'z', 'س': 's', 'ش': 'ch', 'ص': 's', 'ض': 'd', 'ط': 't', 'ظ': 'd', 'ع': 'a', 'غ': 'gh', 'ف': 'f', 'ق': 'k', 'ك': 'k', 'ل': 'l', 'م': 'm', 'ن': 'n', 'ه': 'h', 'ة': 'a', 'و': 'ou', 'ي': 'i', 'ى': 'a', 'ئ': 'i', 'ؤ': 'ou', 'ء': '' };

@@ -1,7 +1,7 @@
 import { T } from './i18n.js';
-import { readLink } from './link.js';
+import { readLink, FIELDS, DOORS, doorOf } from './link.js';
 
-const $ = id => document.getElementById(id);
+const $ = id => document.getElementById(id), P = $('player'), V = $('pVideo'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
 const base = new URL('..', import.meta.url).href;
 let lang = document.documentElement.lang in T ? document.documentElement.lang : 'en';
@@ -28,8 +28,12 @@ document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { lang =
 /* ---------- the work ---------- */
 const inSector = (w, s) => s === 'all' || (w.sectors || []).includes(s);
 function chips() {
-  const box = $('filters'); const have = ['dental', 'training', 'travel', 'brands', 'motion'].filter(s => D.works.some(w => inSector(w, s)));
-  box.replaceChildren(...['all', ...have].map(s => { const b = el('button', '', t(s)); b.type = 'button'; b.setAttribute('aria-pressed', s === filter); b.onclick = () => { filter = s; all = false; chips(); grid(); }; return b; })); box.hidden = have.length < 2;
+  const box = $('filters'), n = s => D.works.filter(w => inSector(w, s)).length, have = FIELDS.filter(n);
+  box.replaceChildren(...['all', ...have].map(s => { const b = el('button', '', t(s)); b.type = 'button'; b.append(el('small', '', n(s))); b.setAttribute('aria-pressed', s === filter); b.onclick = () => choose(s); return b; })); box.hidden = have.length < 2;
+}
+function choose(s, go) {
+  filter = s; all = false; chips(); grid(); const b = $('filters').querySelector('[aria-pressed=true]'), box = $('filters'); if (b) box.scrollTo({ left: b.offsetLeft - (box.clientWidth - b.offsetWidth) / 2, behavior: calm || go ? 'auto' : 'smooth' });
+  if (go) scrollTo(0, scrollY + $('work').querySelector('h2').getBoundingClientRect().top - 92); else if (!me) history.replaceState(history.state, '', s === 'all' ? location.pathname + location.search : '#' + doorOf(s));
 }
 function grid() {
   list = D.works.filter(w => inSector(w, filter)); if (filter === 'all' && me && !['all', 'agency'].includes(me.sector)) list = [...list.filter(w => inSector(w, me.sector)), ...list.filter(w => !inSector(w, me.sector))];
@@ -37,9 +41,21 @@ function grid() {
   $('grid').replaceChildren(...show.map((w, i) => {
     const b = el('button', 'work' + (w.w > w.h ? ' wide' : '')); b.type = 'button'; b.setAttribute('aria-label', `${t('play')}: ${pickL(w.title)}, ${w.client}`);
     const s = el('span', 'shot'), im = el('img'); im.src = `${base}media/${w.id}.jpg`; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.width = w.w; im.height = w.h; s.append(im, el('i'));
-    b.append(s, el('span', 't', pickL(w.title)), el('span', 'c', w.client)); b.onclick = () => open(i); return b;
-  }));
+    b.append(s, el('span', 't', pickL(w.title)), el('span', 'c', w.client)); b.onclick = () => open(i); b.loop = w.loop === false ? '' : `${base}media/${w.id}-loop.mp4`; b.shot = s; return b;
+  })); living();
   const m = $('more'); m.hidden = show.length === list.length; m.firstElementChild.textContent = t('more', { n: list.length }); m.firstElementChild.onclick = () => { all = true; grid(); };
+}
+/* covers that move: under the mouse, or in the middle of the phone */
+const awake = new Map(), touch = matchMedia('(hover: none)').matches; let middle = null;
+function wake(b) {
+  if (awake.has(b) || !b.loop || calm || P.open || navigator.connection?.saveData) return; const v = el('video'); v.muted = v.loop = v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.disableRemotePlayback = true; v.tabIndex = -1; v.src = b.loop;
+  v.onplaying = () => v.classList.add('on'); b.shot.insertBefore(v, b.shot.lastChild); awake.set(b, v); const p = v.play(); if (p) p.catch(() => { });
+}
+function rest(b) { for (const [k, v] of awake) if (!b || k === b) { awake.delete(k); v.classList.remove('on'); setTimeout(() => { v.pause(); v.removeAttribute('src'); v.load(); v.remove(); }, 260); } }
+function living() {
+  rest(); middle?.disconnect(); const all = [...$('grid').children];
+  if (touch) { middle = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? wake(e.target) : rest(e.target)), { rootMargin: '-46% 0px -46% 0px' }); all.forEach(b => middle.observe(b)); }
+  else all.forEach(b => { b.onpointerenter = b.onfocus = () => wake(b); b.onpointerleave = b.onblur = () => rest(b); });
 }
 function strip() {
   const gid = u => (String(u).match(/gallery\/(\d+)/) || [])[1] || u, known = new Set(D.works.map(w => w.behance && gid(w.behance)).filter(Boolean)); const items = feed.filter(f => !f.hidden && !known.has(gid(f.url))).slice(0, 14); $('feed').hidden = !items.length;
@@ -56,10 +72,15 @@ function roll() { $('roll').replaceChildren(...(D.credits || []).map(c => { cons
 function links() { $('links').replaceChildren(...[['WhatsApp', wa('general')], ['Instagram', D.instagram], ['Behance', D.behance], [t('email'), D.email && 'mailto:' + D.email]].filter(x => x[1]).map(([n, h]) => { const a = el('a', '', n); a.href = h; if (!h.startsWith('mailto')) { a.target = '_blank'; a.rel = 'noopener'; } return a; })); }
 
 /* ---------- player ---------- */
-const P = $('player'), V = $('pVideo');
 function say() { const w = list[cur]; if (!w) return; $('pT').textContent = pickL(w.title); $('pC').textContent = w.client; $('pD').textContent = pickL(w.did); const a = $('pLike'); a.href = wa('like', { title: pickL(w.title) }); a.target = '_blank'; a.rel = 'noopener'; }
+/* full quality first; the lighter file only when the line cannot follow */
+const net = navigator.connection || {}; let light = !!(net.saveData || /2g|3g/.test(net.effectiveType || '') || (net.downlink && net.downlink < 3)), stall = 0;
+const film = w => `${base}media/${w.id}${w.hd && !light ? '-hd' : ''}.mp4`;
+function lighter() { const w = list[cur]; if (light || !P.open || !w?.hd) return; light = true; const at = V.currentTime; V.src = film(w); V.addEventListener('loadedmetadata', () => { if (at > .3) V.currentTime = at; }, { once: true }); const p = V.play(); if (p) p.catch(() => { }); }
+V.addEventListener('waiting', () => { clearTimeout(stall); stall = setTimeout(lighter, V.currentTime < .3 ? 6000 : 2500); });
+for (const e of ['playing', 'pause', 'emptied', 'ended']) V.addEventListener(e, () => clearTimeout(stall));
 function open(i, push = true) {
-  cur = (i + list.length) % list.length; const w = list[cur]; say(); P.classList.toggle('is-wide', w.w > w.h); V.poster = `${base}media/${w.id}.jpg`; V.src = `${base}media/${w.id}.mp4`; V.width = w.w; V.height = w.h; V.setAttribute('aria-label', pickL(w.title));
+  cur = (i + list.length) % list.length; const w = list[cur]; say(); rest(); P.classList.toggle('is-wide', w.w > w.h); V.poster = `${base}media/${w.id}.jpg`; V.src = film(w); V.width = w.w; V.height = w.h; V.setAttribute('aria-label', pickL(w.title));
   if (!P.open) { P.showModal(); if (push) history.pushState({ p: 1 }, ''); } city && city.pause(); const p = V.play(); if (p) p.catch(() => { });
 }
 let skipPop = false;
@@ -79,7 +100,6 @@ function bill() { // the client's own screen
   lines.forEach((l, i) => x.fillText(l, rtl ? 494 : 46, 400 + i * fs * 1.14)); return c;
 }
 function gl() { try { const c = document.createElement('canvas'); return !!c.getContext('webgl2'); } catch { return false; } }
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 async function startCity() {
   if (!gl()) { $('drive').hidden = true; return; }
   const { createCity } = await import('./city.js'); try { await document.fonts.load('700 40px Rubik'); if (lang === 'ar') await document.fonts.load('700 40px Rubik', 'ع'); } catch { }
@@ -90,7 +110,6 @@ async function startCity() {
   city = window.city = createCity({ host: stage, slots: slotsData, logo: { letters: LOGO }, lowPower: small, rtl: () => document.documentElement.dir === 'rtl', shift: () => stage.clientWidth / stage.clientHeight < .8 ? [0, .272] : [document.documentElement.dir === 'rtl' ? .06 : -.06, .13],
     onReady: () => stage.classList.add('live'), onArrive: (i, n) => { seenN = n; card(); }, onLeave: () => card() });
   if (calm) { city.still(.016, 2); stage.classList.add('live'); } else watchStage();
-  addEventListener('hashchange', () => { });
 }
 let onScreen = true; function watchStage() { new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }, { threshold: .02 }).observe($('open')); document.addEventListener('visibilitychange', sync); sync(); }
 function sync() { if (!city) return; if (onScreen && !document.hidden && !P.open) city.play(); else city.pause(); }
@@ -129,12 +148,13 @@ function map() {
 }
 
 /* ---------- small things ---------- */
+addEventListener('hashchange', () => { const f = DOORS[location.hash.slice(1)]; if (f) return choose(f, true); const n = readLink(location.hash); if (n && (n.name !== me?.name || n.sector !== me?.sector || n.lang !== me?.lang)) location.reload(); });
 new IntersectionObserver(([e]) => $('bar').classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0), { threshold: 0 }).observe($('lead'));
 try { const s = localStorage.getItem('wava-lang'); if (s && !me?.lang && !new URLSearchParams(location.search).get('lang')) lang = s; } catch { }
 if (me?.lang) lang = me.lang;
-if (me && !['all', 'agency'].includes(me.sector)) filter = 'all';
 words();
 try { [D, feed] = await Promise.all([get('data/works.json'), get('data/behance.json').catch(() => [])]); } catch (e) { console.error(e); }
 words();
+{ const f = DOORS[location.hash.slice(1)]; if (f && D.works.some(w => inSector(w, f))) choose(f, true); }
 { const j = el('script'); j.type = 'application/ld+json'; j.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'WAVA Production', url: base, image: base + 'assets/share.jpg', logo: base + 'assets/icon-512.png', telephone: '+' + D.whatsapp, address: { '@type': 'PostalAddress', addressCountry: 'DZ' }, areaServed: 'Worldwide', knowsLanguage: ['ar', 'fr', 'en'], sameAs: [D.instagram, D.behance].filter(Boolean), makesOffer: T.en.svc.map(([n, d]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: n, description: d } })) }); document.head.append(j); }
 (window.requestIdleCallback || setTimeout)(() => startCity().catch(e => { console.warn('city off', e); $('drive').hidden = true; }), { timeout: 1200 });
