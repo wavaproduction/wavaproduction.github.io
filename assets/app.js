@@ -1,5 +1,5 @@
-import { T } from './i18n.js';
-import { readLink, FIELDS, DOORS, doorOf } from './link.js';
+import { T } from './i18n.js?v=1798511673057';
+import { readLink, FIELDS, DOORS, doorOf } from './link.js?v=1798511673057';
 
 const $ = id => document.getElementById(id), P = $('player'), V = $('pVideo'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
@@ -12,6 +12,13 @@ const pickL = o => typeof o === 'string' ? o : (o && (o[lang] || o.en || o.fr ||
 const wa = (kind, v = {}) => { const k = kind === 'like' ? (me ? 'waLikeMe' : 'waLike') : kind === 'svc' ? (me ? 'waSvcMe' : 'waSvc') : (me ? 'waMe' : 'wa'); return `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(t(k, { name: me?.name, ...v }))}`; };
 const bust = document.querySelector('meta[name=version]')?.content || '';
 const get = async f => (await fetch(base + f + (bust ? '?v=' + bust : ''), { cache: 'no-cache' })).json();
+async function fresh() { // a browser may hold the page of a moment ago: take the new one, once
+  try {
+    const u = new URL(location.href); if (u.searchParams.has('r')) { u.searchParams.delete('r'); history.replaceState(history.state, '', u); return; } if (/^(127|localhost)/.test(location.hostname)) return;
+    const { v } = await (await fetch(base + 'data/version.json', { cache: 'no-store' })).json(); if (!v || !bust || v === bust || sessionStorage.getItem('wava-r') === v) return;
+    sessionStorage.setItem('wava-r', v); u.searchParams.set('r', v); location.replace(u); await new Promise(() => { });
+  } catch { }
+}
 
 /* ---------- words ---------- */
 function words() {
@@ -26,7 +33,7 @@ function words() {
 document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { lang = b.dataset.lang; try { localStorage.setItem('wava-lang', lang); } catch { } words(); });
 
 /* ---------- the work ---------- */
-const reel = w => [w, ...(w.more || [])], at = f => (f.at ? `/${f.at}/` : `${base}media/`) + f.id, films = L => L.reduce((n, w) => n + reel(w).length, 0); // a client: the best film first, then the others
+const who = w => typeof w.client === 'string' ? w.client : pickL(w.client); const reel = w => [w, ...(w.more || [])], at = f => (f.at ? `/${f.at}/` : `${base}media/`) + f.id, films = L => L.reduce((n, w) => n + reel(w).length, 0); // a client: the best film first, then the others
 const inSector = (w, s) => s === 'all' || (w.sectors || []).includes(s);
 function chips() {
   const box = $('filters'), n = s => films(D.works.filter(w => inSector(w, s))), have = FIELDS.filter(n);
@@ -40,9 +47,9 @@ function grid() {
   list = D.works.filter(w => inSector(w, filter)); if (filter === 'all' && me && !['all', 'agency'].includes(me.sector)) list = [...list.filter(w => inSector(w, me.sector)), ...list.filter(w => !inSector(w, me.sector))];
   let cells = 0; const first = list.filter(w => (cells += w.w > w.h ? 2 : 1) <= 12), show = all || list.length - first.length < 2 ? list : first;
   $('grid').replaceChildren(...show.map((w, i) => {
-    const b = el('button', 'work' + (w.w > w.h ? ' wide' : '')); b.type = 'button'; b.setAttribute('aria-label', `${t('play')}: ${pickL(w.title)}, ${w.client}`);
+    const b = el('button', 'work' + (w.w > w.h ? ' wide' : '')); b.type = 'button'; b.setAttribute('aria-label', `${t('play')}: ${pickL(w.title)}, ${who(w)}`);
     const s = el('span', 'shot'), im = el('img'); im.src = at(w) + '.jpg'; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.width = w.w; im.height = w.h; s.append(im, el('i'));
-    b.append(s, el('span', 't', pickL(w.title)), el('span', 'c', w.more?.length ? `${w.client}${lang === 'ar' ? '،' : ','} ${T[lang].films(reel(w).length)}` : w.client)); b.onclick = () => open(i); b.loop = w.loop === false ? '' : at(w) + '-loop.mp4'; b.shot = s; return b;
+    b.append(s, el('span', 't', pickL(w.title)), el('span', 'c', w.more?.length ? `${who(w)}${lang === 'ar' ? '،' : ','} ${T[lang].films(reel(w).length)}` : who(w))); b.onclick = () => open(i); b.loop = w.loop === false ? '' : at(w) + '-loop.mp4'; b.shot = s; return b;
   })); living();
   const m = $('more'); m.hidden = show.length === list.length; m.firstElementChild.textContent = t('more', { n: films(list) }); m.firstElementChild.onclick = () => { all = true; grid(); };
 }
@@ -77,7 +84,7 @@ function links() { $('links').replaceChildren(...[['WhatsApp', wa('general')], [
 /* ---------- player ---------- */
 let nth = 0; const now = () => list[cur] && reel(list[cur])[nth];
 function say() {
-  const w = list[cur], f = now(); if (!f) return; $('pT').textContent = pickL(f.title); $('pC').textContent = w.client; $('pD').textContent = f.did ? pickL(f.did) : ''; const all = reel(w), box = $('pReel'); $('pMore').hidden = all.length < 2; $('pMoreT').textContent = t('moreOf');
+  const w = list[cur], f = now(); if (!f) return; $('pT').textContent = pickL(f.title); $('pC').textContent = who(w); $('pD').textContent = f.did ? pickL(f.did) : ''; const all = reel(w), box = $('pReel'); $('pMore').hidden = all.length < 2; $('pMoreT').textContent = t('moreOf');
   if (all.length > 1) { if (box.of !== w || box.lang !== lang) { box.of = w; box.lang = lang; box.replaceChildren(...all.map((x, k) => { const b = el('button'), im = el('img'); b.type = 'button'; b.setAttribute('aria-label', `${t('play')}: ${pickL(x.title)}`); im.src = at(x) + '-s.jpg'; im.alt = ''; im.loading = 'lazy'; b.append(im); b.onclick = () => open(cur, false, k); return b; })); } [...box.children].forEach((b, k) => b.setAttribute('aria-current', k === nth)); const b = box.children[nth]; box.scrollTo({ left: b.offsetLeft - (box.clientWidth - b.offsetWidth) / 2, top: b.offsetTop - (box.clientHeight - b.offsetHeight) / 2, behavior: calm ? 'auto' : 'smooth' }); }
   const a = $('pLike'); a.href = wa('like', { title: pickL(f.title) }); a.target = '_blank'; a.rel = 'noopener'; }
 /* full quality first; the lighter file only when the line cannot follow */
@@ -110,7 +117,7 @@ function bill() { // the client's own screen
 function gl() { try { const c = document.createElement('canvas'); return !!c.getContext('webgl2'); } catch { return false; } }
 async function startCity() {
   if (!gl()) { $('drive').hidden = true; return; }
-  const { createCity } = await import('./city.js'); try { await document.fonts.load('700 40px Rubik'); if (lang === 'ar') await document.fonts.load('700 40px Rubik', 'ع'); } catch { }
+  const { createCity } = await import('./city.js?v=1798511673057'); try { await document.fonts.load('700 40px Rubik'); if (lang === 'ar') await document.fonts.load('700 40px Rubik', 'ع'); } catch { }
   let pool = D.works; if (me && !['all', 'agency'].includes(me.sector)) pool = [...D.works.filter(w => inSector(w, me.sector)), ...D.works.filter(w => !inSector(w, me.sector))];
   const w = pool.slice(0, 11); slotsData = [{ w: 540, h: 960, draw: bill }, ...w.map(x => ({ work: x, w: x.w, h: x.h, poster: at(x) + '.jpg', loop: x.loop === false ? null : at(x) + '-loop.mp4' }))];
   while (slotsData.length < 6 && w.length) slotsData.push({ ...slotsData[1 + (slotsData.length - 1) % w.length], again: true });
@@ -124,7 +131,7 @@ function sync() { if (!city) return; if (onScreen && !document.hidden && !P.open
 const place = () => city && city.info.at;
 function card() {
   if (!city) return; const i = place(), s = slotsData[i], c = $('card'); const here = i >= 0; c.classList.toggle('here', here); $('watch').hidden = !here;
-  if (here) { if (s.work) { $('cardT').textContent = pickL(s.work.title); $('cardC').textContent = s.work.client; $('watch').textContent = t('watch'); } else { $('cardT').textContent = me ? t('yoursMe', { name: me.name }) : t('yours'); $('cardC').textContent = t('yoursC'); $('watch').textContent = t('start'); } }
+  if (here) { if (s.work) { $('cardT').textContent = pickL(s.work.title); $('cardC').textContent = who(s.work); $('watch').textContent = t('watch'); } else { $('cardT').textContent = me ? t('yoursMe', { name: me.name }) : t('yours'); $('cardC').textContent = t('yoursC'); $('watch').textContent = t('start'); } }
   $('count').textContent = t('seen', { n: seenN, t: slotsData.length }); $('exit').setAttribute('aria-label', t('exit'));
 }
 function use() { const i = place(); if (i < 0) return; const s = slotsData[i]; if (s.work) openWork(s.work); else Object.assign(document.createElement('a'), { href: wa('general'), target: '_blank', rel: 'noopener' }).click(); }
@@ -161,7 +168,7 @@ new IntersectionObserver(([e]) => $('bar').classList.toggle('show', !e.isInterse
 try { const s = localStorage.getItem('wava-lang'); if (s && !me?.lang && !new URLSearchParams(location.search).get('lang')) lang = s; } catch { }
 if (me?.lang) lang = me.lang;
 words();
-try { [D, feed] = await Promise.all([get('data/works.json'), get('data/behance.json').catch(() => [])]); } catch (e) { console.error(e); }
+try { [D, feed] = await Promise.all([get('data/works.json'), get('data/behance.json').catch(() => []), fresh()]); } catch (e) { console.error(e); }
 words();
 { const f = DOORS[location.hash.slice(1)]; if (f && D.works.some(w => inSector(w, f))) choose(f, true); }
 { const j = el('script'); j.type = 'application/ld+json'; j.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'WAVA Production', url: base, image: base + 'assets/share.jpg', logo: base + 'assets/icon-512.png', telephone: '+' + D.whatsapp, address: { '@type': 'PostalAddress', addressLocality: 'Sidi Bel Abbès', addressCountry: 'DZ' }, areaServed: ['Sidi Bel Abbès', 'Oran', 'Algeria', 'Worldwide'], knowsLanguage: ['ar-DZ', 'ar', 'fr', 'en'], sameAs: [D.instagram, D.behance].filter(Boolean), makesOffer: T.en.svc.map(([n, d]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: n, description: d } })) }); document.head.append(j); }
