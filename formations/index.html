@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Vos formations, annoncées par ceux qui les enseignent</title>
 <meta name="description" content="Trois vidéos de formations dentaires : sinus lift, implantation immédiate, aligneurs transparents. WAVA Production, Sidi Bel Abbès et Oran.">
-<meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
@@ -48,12 +47,16 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:
 .wrap{padding-inline:var(--pad);max-width:1760px;margin-inline:auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:999px;background:#fff;color:#000;font-weight:600;line-height:1.15;text-decoration:none;text-align:center}
 .btn:hover{background:#d6d6d6}
-.quiet{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
-.quiet:hover{text-decoration-thickness:3px}
+[dir=rtl]{--tight:0em}[dir=rtl] body{line-height:1.75}[dir=rtl] .open h1,[dir=rtl] .h{line-height:1.28}
 
 .bar{position:sticky;top:0;z-index:5;background:#000}
-.bar .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px}
-.logo{height:26px;width:auto;fill:currentColor}
+.bar .wrap{display:flex;align-items:center;gap:14px;min-height:64px}
+.nav,.bar .langs{display:none}
+.nav a,.whole{display:inline-flex;align-items:center;min-height:46px;font-weight:500;text-decoration:none}
+.nav a:hover,.whole:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.whole{margin-inline-start:auto;font-size:16px;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px;white-space:nowrap}
+.langs{display:flex;gap:2px}.langs button{min-width:46px;height:46px;font-weight:500;font-size:16px;text-align:center;color:#c9c9c9}.langs button[aria-pressed=true]{color:#fff;font-weight:700}.langs button:hover{color:#fff}
+.logo{height:25px;width:auto;fill:currentColor}
 .bar .btn{min-height:44px;padding:0 20px;font-size:16px}
 
 /* the three trainers */
@@ -68,7 +71,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:
 .shot{position:relative;display:block;aspect-ratio:9/16;border-radius:var(--round);overflow:hidden;background:#222}
 .shot img,.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .shot video{opacity:0;transition:opacity .25s}.shot video.on{opacity:1}
-.shot i{position:absolute;left:12px;bottom:12px;width:52px;height:52px;border-radius:50%;background:#fff}
+.shot i{position:absolute;inset-inline-start:12px;bottom:12px;width:52px;height:52px;border-radius:50%;background:#fff}
 .shot i::after{content:"";position:absolute;left:20px;top:16px;border-left:16px solid #000;border-block:10px solid transparent}
 .film b,.film span.d,.film span.m{display:block}
 .film b{font-weight:600;font-size:21px;line-height:1.25;margin-top:14px}
@@ -97,7 +100,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:
 .care .sub{margin-top:12px;color:#d2d2d2;max-width:30em;text-wrap:pretty}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px;margin-top:26px}
 .pair .film b{font-size:18px}.pair .film .d{font-size:15.5px}
-.pair .shot i{width:44px;height:44px;left:10px;bottom:10px}.pair .shot i::after{left:17px;top:13px;border-left-width:14px;border-block-width:9px}
+.pair .shot i,.reel .shot i{width:44px;height:44px;inset-inline-start:10px;bottom:10px}.pair .shot i::after,.reel .shot i::after{left:17px;top:13px;border-left-width:14px;border-block-width:9px}
 
 /* the next course */
 .next{padding-block:64px 72px}
@@ -111,6 +114,16 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:
 .go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:30px}
 .sign{margin-top:26px;color:#444;max-width:34em}
 
+/* the way into everything else */
+.rest{padding-block:64px 40px}
+.rest .top{display:grid;gap:22px;justify-items:start}
+.rest .sub{margin-top:12px;color:#d2d2d2;text-wrap:pretty}
+.reel{display:flex;align-items:flex-start;gap:12px;margin-top:28px;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);overflow-x:auto;scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.reel .film{flex:none;width:min(42vw,190px)}.reel .film.wide{width:min(75vw,340px)}.reel .film.wide .shot{aspect-ratio:16/9}
+.reel .film b{font-size:16.5px;margin-top:11px}.reel .film .d{font-size:15px;color:#a8a8a8}
+.rest .langs{margin-top:34px;margin-inline-start:-12px}
+
 /* player */
 .player{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:#fff;overflow:hidden}
 .player[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
@@ -119,11 +132,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:
 .player .foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--pad) calc(16px + env(safe-area-inset-bottom))}
 .player .foot b{font-weight:600;line-height:1.3}
 .player .foot .btn{min-height:48px;padding:0 20px;font-size:16px;flex:none}
-.close{position:absolute;z-index:2;top:calc(12px + env(safe-area-inset-top));right:14px;width:48px;height:48px;border-radius:50%;background:#000}
+.close{position:absolute;z-index:2;top:calc(12px + env(safe-area-inset-top));inset-inline-end:14px;width:48px;height:48px;border-radius:50%;background:#000}
 .close::before,.close::after{content:"";position:absolute;left:13px;top:22.5px;width:22px;height:3px;background:#fff;rotate:45deg}.close::after{rotate:-45deg}
 
 @media (min-width:900px){
-  .bar .wrap{min-height:76px}.logo{height:32px}
+  .bar .wrap{min-height:76px}.logo{height:32px}.nav{display:flex;gap:clamp(18px,2.2vw,38px);margin-inline-start:clamp(18px,3vw,48px)}.nav a{font-size:17px}.whole{display:none}.bar .langs{display:flex;margin-inline-start:auto}
+  .rest{padding-block:clamp(84px,9vw,150px) 72px}.rest .top{grid-template-columns:minmax(0,1fr) auto;align-items:end}.reel{gap:18px;margin-top:40px}.reel .film{width:clamp(170px,14vw,220px)}.reel .film.wide{width:clamp(300px,25vw,392px)}.rest .langs{display:none}
   .open{padding-block:clamp(20px,3vh,48px) 88px}
   .open .in{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(36px,5vw,96px);align-items:center}
   .open .sub{font-size:20px;margin-top:22px;max-width:26em}
@@ -146,98 +160,119 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:
 </head>
 <body>
 <header class="bar"><div class="wrap">
-  <a href="../" aria-label="WAVA Production, tous nos travaux" data-home><svg class="logo" viewBox="0 0 1000 256" aria-hidden="true"><use href="#wava"/></svg></a>
+  <a href="../" aria-label="WAVA Production" data-home><svg class="logo" viewBox="0 0 1000 256" aria-hidden="true"><use href="#wava"/></svg></a>
+  <nav class="nav" aria-label="WAVA Production"><a href="../#work" data-t="work">Vidéos</a><a href="../#services" data-t="svc">Services</a><a href="../#questions" data-t="faq">Questions</a></nav>
+  <a class="whole" href="../" data-home data-t="all">Tout le site</a>
+  <div class="langs" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button><button type="button" data-lang="ar" lang="ar">ع</button></div>
   <a class="btn" data-wa>WhatsApp</a>
 </div></header>
 
 <main>
   <section class="open"><div class="wrap in">
     <div>
-      <h1 id="h1">Faites annoncer vos formations par ceux qui les enseignent.</h1><script>if (me) document.getElementById('h1').textContent = me + ', faites annoncer vos formations par ceux qui les enseignent.';</script>
-      <p class="sub">Trois formations dentaires, trois formateurs. Touchez une vidéo pour l’écouter.</p>
+      <h1 id="h1" data-t="h1">Faites annoncer vos formations par ceux qui les enseignent.</h1><script>if (me) document.getElementById('h1').textContent = me + ', faites annoncer vos formations par ceux qui les enseignent.';</script>
+      <p class="sub" data-t="sub">Trois formations dentaires, trois formateurs. Touchez une vidéo pour l’écouter.</p>
     </div>
     <div style="min-width:0">
       <div class="strip" id="strip">
-        <button class="film" type="button" data-id="sinus-lift"><span class="shot"><img src="../media/sinus-lift.jpg" alt="" width="720" height="1280"><i></i></span><b>Sinus lift</b><span class="d">Pr Ait Mouffok présente sa journée de théorie et de pratique.</span><span class="m">En français, 30 secondes</span></button>
-        <button class="film" type="button" data-id="implantology"><span class="shot"><img src="../media/implantology.jpg" alt="" width="720" height="1280"><i></i></span><b>Implantation immédiate</b><span class="d">Dr Laith Glissa annonce sa venue en Algérie, ses cas à l’écran. Sponsors : MDI et Biotech Dental.</span><span class="m">En français, 28 secondes</span></button>
-        <button class="film" type="button" data-id="orthodontics"><span class="shot"><img src="../media/orthodontics.jpg" alt="" width="720" height="1280"><i></i></span><b>Aligneurs transparents</b><span class="d">Trois jours de formation, pour la sixième fois en Algérie.</span><span class="m">En arabe, 51 secondes</span></button>
+        <button class="film" type="button" data-id="sinus-lift"><span class="shot"><img src="../media/sinus-lift.jpg" alt="" width="720" height="1280"><i></i></span><b data-t="f1">Sinus lift</b><span class="d" data-t="f1d">Pr Ait Mouffok présente sa journée de théorie et de pratique.</span><span class="m" data-t="f1m">En français, 30 secondes</span></button>
+        <button class="film" type="button" data-id="implantology"><span class="shot"><img src="../media/implantology.jpg" alt="" width="720" height="1280"><i></i></span><b data-t="f2">Implantation immédiate</b><span class="d" data-t="f2d">Dr Laith Glissa annonce sa venue en Algérie, ses cas à l’écran. Sponsors : MDI et Biotech Dental.</span><span class="m" data-t="f2m">En français, 28 secondes</span></button>
+        <button class="film" type="button" data-id="orthodontics"><span class="shot"><img src="../media/orthodontics.jpg" alt="" width="720" height="1280"><i></i></span><b data-t="f3">Aligneurs transparents</b><span class="d" data-t="f3d">Trois jours de formation, pour la sixième fois en Algérie.</span><span class="m" data-t="f3m">En arabe, 51 secondes</span></button>
       </div><script>(function () { var s = document.getElementById('strip'), f = first && s.querySelector('[data-id="' + first + '"]'); if (f) s.insertBefore(f, s.firstChild); })();</script>
-      <p class="by">Vidéos de LevelUp Academy. Montage, sous-titres et animations : WAVA Production.</p>
+      <p class="by" data-t="by">Vidéos de LevelUp Academy. Montage, sous-titres et animations : WAVA Production.</p>
     </div>
   </div></section>
 
   <section class="day read"><div class="wrap">
-    <h2 class="h">Ce qu’un confrère apprend en 30 secondes</h2>
-    <p class="sub">La vidéo du sinus lift, moment par moment. Touchez une image pour l’ouvrir à cet instant.</p>
+    <h2 class="h" data-t="readH">Ce qu’un confrère apprend en 30 secondes</h2>
+    <p class="sub" data-t="readP">La vidéo du sinus lift, moment par moment. Touchez une image pour l’ouvrir à cet instant.</p>
     <ol class="beats">
-      <li><button type="button" data-id="sinus-lift" data-at="1.4"><img src="s1.jpg" alt="" loading="lazy" width="440" height="782"><span class="txt"><time>0:02</time><b>Qui enseigne</b><span class="d">Son nom et sa spécialité, avant tout le reste.</span></span></button></li>
-      <li><button type="button" data-id="sinus-lift" data-at="7.6"><img src="s2.jpg" alt="" loading="lazy" width="440" height="782"><span class="txt"><time>0:08</time><b>Quand</b><span class="d">La date, dite et écrite au même moment.</span></span></button></li>
-      <li><button type="button" data-id="sinus-lift" data-at="10.4"><img src="s3.jpg" alt="" loading="lazy" width="440" height="782"><span class="txt"><time>0:11</time><b>Quelle technique</b><span class="d">Le sinus lift en 3D, à l’instant où il le nomme.</span></span></button></li>
-      <li><button type="button" data-id="sinus-lift" data-at="12.4"><img src="s4.jpg" alt="" loading="lazy" width="440" height="782"><span class="txt"><time>0:13</time><b>Le matin</b><span class="d">La théorie et les rappels d’anatomie.</span></span></button></li>
-      <li><button type="button" data-id="sinus-lift" data-at="18.6"><img src="s5.jpg" alt="" loading="lazy" width="440" height="782"><span class="txt"><time>0:19</time><b>L’après-midi</b><span class="d">La pratique, avec les pièces anatomiques à l’image.</span></span></button></li>
-      <li><button type="button" data-id="sinus-lift" data-at="26.6"><img src="s6.jpg" alt="" loading="lazy" width="440" height="782"><span class="txt"><time>0:27</time><b>Comment s’inscrire</b><span class="d">Les numéros restent à l’écran jusqu’à la fin.</span></span></button></li>
+      <li><button type="button" data-id="sinus-lift" data-at="1.4"><img src="s1.jpg" alt="" loading="lazy" width="440" height="782"><span class="txt"><time>0:02</time><b data-t="b1">Qui enseigne</b><span class="d" data-t="b1d">Son nom et sa spécialité, avant tout le reste.</span></span></button></li>
+      <li><button type="button" data-id="sinus-lift" data-at="7.6"><img src="s2.jpg" alt="" loading="lazy" width="440" height="782"><span class="txt"><time>0:08</time><b data-t="b2">Quand</b><span class="d" data-t="b2d">La date, dite et écrite au même moment.</span></span></button></li>
+      <li><button type="button" data-id="sinus-lift" data-at="10.4"><img src="s3.jpg" alt="" loading="lazy" width="440" height="782"><span class="txt"><time>0:11</time><b data-t="b3">Quelle technique</b><span class="d" data-t="b3d">Le sinus lift en 3D, à l’instant où il le nomme.</span></span></button></li>
+      <li><button type="button" data-id="sinus-lift" data-at="12.4"><img src="s4.jpg" alt="" loading="lazy" width="440" height="782"><span class="txt"><time>0:13</time><b data-t="b4">Le matin</b><span class="d" data-t="b4d">La théorie et les rappels d’anatomie.</span></span></button></li>
+      <li><button type="button" data-id="sinus-lift" data-at="18.6"><img src="s5.jpg" alt="" loading="lazy" width="440" height="782"><span class="txt"><time>0:19</time><b data-t="b5">L’après-midi</b><span class="d" data-t="b5d">La pratique, avec les pièces anatomiques à l’image.</span></span></button></li>
+      <li><button type="button" data-id="sinus-lift" data-at="26.6"><img src="s6.jpg" alt="" loading="lazy" width="440" height="782"><span class="txt"><time>0:27</time><b data-t="b6">Comment s’inscrire</b><span class="d" data-t="b6d">Les numéros restent à l’écran jusqu’à la fin.</span></span></button></li>
     </ol>
   </div></section>
 
   <section class="care"><div class="wrap in">
-    <div><h2 class="h">Quand il faut aussi montrer le soin</h2><p class="sub">Pour expliquer une technique, présenter un cas ou faire visiter votre clinique.</p></div>
+    <div><h2 class="h" data-t="careH">Quand il faut aussi montrer le soin</h2><p class="sub" data-t="careP">Pour expliquer une technique, présenter un cas ou faire visiter votre clinique.</p></div>
     <div class="pair">
-      <button class="film" type="button" data-id="dine-zakaria"><span class="shot"><img src="../media/dine-zakaria.jpg" alt="" loading="lazy" width="720" height="1280"><i></i></span><b>Un sourire restauré, étape par étape</b><span class="d">Dr Dine Zakaria. De la carie aux couronnes, en motion design médical.</span></button>
-      <button class="film" type="button" data-id="boukhari"><span class="shot"><img src="../media/boukhari.jpg" alt="" loading="lazy" width="720" height="1280"><i></i></span><b>Un cabinet filmé comme un court métrage</b><span class="d">Dr Anes Boukhari. Vue aérienne, radio animée, étalonnage de cinéma.</span></button>
+      <button class="film" type="button" data-id="dine-zakaria"><span class="shot"><img src="../media/dine-zakaria.jpg" alt="" loading="lazy" width="720" height="1280"><i></i></span><b data-t="c1">Un sourire restauré, étape par étape</b><span class="d" data-t="c1d">Dr Dine Zakaria. De la carie aux couronnes, en motion design médical.</span></button>
+      <button class="film" type="button" data-id="boukhari"><span class="shot"><img src="../media/boukhari.jpg" alt="" loading="lazy" width="720" height="1280"><i></i></span><b data-t="c2">Un cabinet filmé comme un court métrage</b><span class="d" data-t="c2d">Dr Anes Boukhari. Vue aérienne, radio animée, étalonnage de cinéma.</span></button>
     </div>
   </div></section>
 
   <section class="day next"><div class="wrap in">
-    <h2 class="h">Pour votre prochaine formation</h2>
+    <h2 class="h" data-t="nextH">Pour votre prochaine formation</h2>
     <div class="ask">
-      <div class="go"><a class="btn" data-wa>En parler sur WhatsApp</a><a class="quiet" href="../" data-home>Voir tous nos travaux</a></div>
-      <p class="sign">Abdeldjalil Sallay, réalisateur et monteur. WAVA Production, Sidi Bel Abbès et Oran. Réponse en français, en arabe ou en darija.</p>
+      <div class="go"><a class="btn" data-wa data-t="go">En parler sur WhatsApp</a></div>
+      <p class="sign" data-t="sign">Abdeldjalil Sallay, réalisateur et monteur. WAVA Production, Sidi Bel Abbès et Oran. Réponse en français, en arabe ou en darija.</p>
     </div>
     <ul class="facts">
-      <li><h3>Un jour de tournage</h3><p>Dans votre centre ou votre clinique, à Oran et dans tout le pays.</p></li>
-      <li><h3>Cinq vidéos courtes</h3><p>Le formateur, la technique, le programme, les questions qu’on vous pose, le rappel avant la date.</p></li>
-      <li><h3>Vos formateurs à l’étranger aussi</h3><p>Ils se filment chez eux, nous faisons le montage.</p></li>
-      <li><h3>Un lien d’inscription à part</h3><p>Vous voyez combien d’inscrits viennent des vidéos.</p></li>
+      <li><h3 data-t="n1">Un jour de tournage</h3><p data-t="n1d">Dans votre centre ou votre clinique, à Oran et dans tout le pays.</p></li>
+      <li><h3 data-t="n2">Cinq vidéos courtes</h3><p data-t="n2d">Le formateur, la technique, le programme, les questions qu’on vous pose, le rappel avant la date.</p></li>
+      <li><h3 data-t="n3">Vos formateurs à l’étranger aussi</h3><p data-t="n3d">Ils se filment chez eux, nous faisons le montage.</p></li>
+      <li><h3 data-t="n4">Un lien d’inscription à part</h3><p data-t="n4d">Vous voyez combien d’inscrits viennent des vidéos.</p></li>
     </ul>
+  </div></section>
+
+  <section class="rest" id="rest"><div class="wrap">
+    <div class="top"><div><h2 class="h" data-t="restH">Nos autres vidéos</h2><p class="sub" data-t="restP">Boutiques, voyage, écoles, entreprises et motion design.</p></div><a class="btn" href="../" data-home data-t="restB">Entrer dans tout le site</a></div>
+    <div class="reel" id="reel"></div>
+    <div class="langs" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button><button type="button" data-lang="ar" lang="ar">ع</button></div>
   </div></section>
 </main>
 
 <dialog class="player" id="player" aria-label="Vidéo">
   <button class="close" type="button" id="close" aria-label="Fermer la vidéo"></button>
   <video id="v" controls playsinline controlslist="nodownload" preload="metadata"></video>
-  <div class="foot"><b id="pt"></b><a class="btn" id="pw">J’en veux une comme ça</a></div>
+  <div class="foot"><b id="pt"></b><a class="btn" id="pw" data-t="like">J’en veux une comme ça</a></div>
 </dialog>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wava" viewBox="0 0 1000 256"><path d="M31.6 0.6C16.7 3.3 3.7 16.3 0.6 31.7C-0.2 35.4 -0.2 219.9 0.6 223.8C5.5 248.2 32.4 262.6 53.5 252.1C61.0 248.4 60.8 248.6 90.4 219.0C115.2 194.2 119.6 190.1 123.9 187.8C131.2 184.1 141.0 182.5 146.7 184.1C147.3 184.3 149.1 184.7 150.7 185.2C158.9 187.3 165.6 192.5 169.9 199.9C171.8 203.2 173.6 210.1 174.9 218.7C177.5 236.0 189.0 249.5 204.5 253.5C208.0 254.3 217.3 254.4 220.7 253.5C226.5 252.0 232.2 249.1 237.0 245.3C239.6 243.2 410.9 72.1 415.1 67.4C426.0 55.1 428.6 37.4 421.8 22.9C412.9 4.2 389.7 -3.7 371.5 5.6C365.8 8.6 365.3 9.0 324.9 49.3C283.2 90.8 282.1 91.7 275.1 94.9C266.4 99.0 258.3 99.6 248.6 97.1C228.3 91.7 218.0 70.5 225.6 50.1C227.1 46.3 229.4 42.3 235.3 33.2C241.5 23.6 242.5 21.7 242.5 19.1C242.5 16.5 241.6 14.5 239.2 12.1C228.7 1.4 209.0 -1.3 195.8 6.0C189.6 9.5 190.4 8.8 151.0 48.0C113.3 85.7 110.4 88.4 106.6 91.2C88.4 104.8 61.4 98.7 52.1 79.1C49.4 73.3 47.9 65.1 48.5 59.9C49.8 49.7 51.4 46.4 64.2 26.5C69.0 19.1 68.7 15.7 63.1 10.2C54.5 2.0 43.0 -1.5 31.6 0.6Z"/><path d="M529.1 3.0C523.1 4.0 517.7 6.3 512.7 9.8C509.9 11.8 508.3 13.4 477.2 45.0C464.7 57.7 446.9 75.7 437.6 85.1C428.3 94.4 420.1 102.8 419.4 103.5C417.2 105.8 375.6 147.9 355.7 167.9C330.4 193.4 329.3 194.6 326.2 201.2C311.0 233.4 347.0 266.4 378.5 249.2C383.5 246.5 386.7 243.7 403.6 227.1C409.7 221.0 417.8 213.0 421.6 209.4C425.3 205.7 431.9 199.3 436.1 195.2C468.0 163.8 469.8 162.2 477.3 159.3C486.2 155.8 493.8 155.6 502.9 158.6C522.0 164.8 531.3 186.3 523.6 206.6C522.0 210.9 519.7 214.7 509.4 230.5C505.6 236.2 504.9 239.4 506.4 242.7C508.5 247.1 516.5 252.3 524.6 254.5C528.0 255.4 540.4 255.4 543.3 254.5C554.9 250.9 563.4 244.0 568.8 233.9C571.9 228.0 571.7 232.0 572.2 172.8C572.9 95.3 572.8 33.7 572.1 31.2C570.2 24.2 566.3 17.4 562.3 13.8C557.3 9.4 549.9 5.4 543.8 3.7C541.4 3.0 531.5 2.5 529.1 3.0Z"/><path d="M637.8 0.5C621.4 2.0 605.5 17.0 603.2 33.1C602.7 36.3 602.5 209.7 602.9 217.5C603.3 223.7 604.0 226.8 606.2 231.4C613.4 246.4 626.0 254.4 641.5 253.8C653.4 253.4 660.4 249.6 671.8 237.8C674.4 235.2 689.1 220.4 704.4 205.0C719.8 189.6 741.3 167.9 752.2 156.9C763.1 145.9 788.2 120.6 808.0 100.6C827.8 80.7 844.6 63.6 845.4 62.7C848.6 59.0 851.7 53.3 853.1 48.4C854.2 44.6 854.3 33.7 853.2 30.0C849.7 18.5 842.5 9.7 832.1 4.5C821.1 -1.0 807.9 -0.6 797.6 5.5C792.6 8.5 794.0 7.2 746.2 54.7C714.3 86.5 712.5 88.3 709.1 90.9C693.3 103.6 670.0 101.6 657.5 86.5C650.2 77.8 647.9 66.9 650.7 55.4C652.3 49.0 652.9 47.8 660.8 35.2C669.1 22.0 669.2 21.8 670.0 19.7C671.0 17.1 670.9 15.6 669.7 13.2C666.6 7.1 655.9 1.2 646.7 0.6C644.9 0.5 642.9 0.4 642.2 0.3C641.4 0.2 639.5 0.3 637.8 0.5Z"/><path d="M953.9 2.3C949.4 3.3 944.4 5.5 939.9 8.5C937.0 10.5 935.6 12.0 904.1 43.8C891.6 56.6 873.7 74.7 864.4 84.1C855.1 93.4 846.7 102.0 845.7 103.0C841.6 107.2 795.9 153.4 780.4 169.1C771.2 178.3 763.6 186.0 763.4 186.3C763.2 186.5 761.7 188.1 760.1 189.9C747.7 203.8 746.0 220.9 755.7 235.8C766.1 251.7 787.1 257.4 804.0 248.9C809.9 245.9 812.6 243.6 829.5 226.9C838.3 218.2 862.0 195.0 880.0 177.5C893.1 164.6 896.1 162.1 901.5 159.4C915.4 152.4 932.8 155.1 943.1 165.9C948.3 171.2 950.1 174.6 952.4 183.3C954.7 191.6 952.4 203.9 947.2 212.4C944.7 216.5 941.6 221.3 938.4 226.2C932.5 235.3 931.8 236.9 932.7 240.1C934.2 245.0 942.1 250.8 950.8 253.2C956.2 254.7 966.7 254.6 971.5 253.0C987.3 247.7 998.4 234.4 999.7 219.4C1000.1 214.5 1000.1 42.1 999.7 36.3C998.6 20.3 989.0 8.7 972.3 3.1C968.5 1.8 958.2 1.3 953.9 2.3Z"/></symbol></svg>
 <noscript><p style="padding:24px">Pour nous écrire : <a href="https://wa.me/213780049624">WhatsApp</a>.</p></noscript>
 <script type="module">
 import { makeLink } from '../assets/link.js';
-const $ = i => document.getElementById(i), all = s => [...document.querySelectorAll(s)], calm = matchMedia('(prefers-reduced-motion: reduce)').matches, net = navigator.connection || {};
-const wa = t => 'https://wa.me/213780049624?text=' + encodeURIComponent(t), hello = 'Bonjour Abdeldjalil, ' + (me ? `ici ${me}. J’ai` : 'j’ai');
-if (me) all('[data-home]').forEach(a => a.href = makeLink(new URL('..', location.href.split('#')[0]).href, { name: me, sector: 'dental', lang: 'fr' }));
-all('[data-wa]').forEach(a => { a.href = wa(`${hello} regardé vos vidéos de formation. Notre prochaine formation : `); a.target = '_blank'; a.rel = 'noopener'; });
-$('strip').scrollLeft = 0; requestAnimationFrame(() => $('strip').classList.add('snap')); // snapping starts once the order is final
+import { T } from './words.js';
+const $ = i => document.getElementById(i), all = s => [...document.querySelectorAll(s)], root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, net = navigator.connection || {};
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
+let works = [], lang = new URLSearchParams(location.search).get('lang'); if (!(lang in T)) { try { lang = localStorage.getItem('wava-lang'); } catch { } } if (!(lang in T)) lang = 'fr';
+const t = (k, v = {}) => T[lang][k].replace(/\{(\w)\}/g, (_, x) => v[x] ?? ''), wa = m => 'https://wa.me/213780049624?text=' + encodeURIComponent(m), pick = o => o[lang] || o.fr;
 
-/* covers move while they are on screen */
-const wake = b => { if (b.vid) return; const v = b.vid = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1; v.disableRemotePlayback = true; v.src = `../media/${b.dataset.id}-loop.mp4`; v.onplaying = () => v.classList.add('on'); const s = b.querySelector('.shot'); s.insertBefore(v, s.lastChild); v.play().catch(() => { }); };
+/* ---------- words, and the ways into the rest of the site ---------- */
+function words() {
+  root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr'; document.title = me ? t('titleMe', { n: me }) : t('title');
+  all('[data-t]').forEach(e => e.textContent = e.dataset.t === 'h1' && me ? t('h1me', { n: me }) : t(e.dataset.t));
+  all('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang)); $('close').setAttribute('aria-label', t('close'));
+  all('[data-wa]').forEach(a => { a.href = wa(t(me ? 'waMe' : 'wa', { n: me })); a.target = '_blank'; a.rel = 'noopener'; });
+  const home = new URL('..', location.href.split(/[?#]/)[0]).href; all('[data-home]').forEach(a => a.href = me ? makeLink(home, { name: me, sector: 'dental', lang }) : `${home}?lang=${lang}`); all('.nav a').forEach(a => a.href = `${home}?lang=${lang}#${a.hash.slice(1)}`);
+  $('reel').replaceChildren(...works.map(w => { const b = el('button', 'film' + (w.w > w.h ? ' wide' : '')), s = el('span', 'shot'), im = el('img'); b.type = 'button'; b.dataset.id = w.id; im.src = `../media/${w.id}.jpg`; im.alt = ''; im.loading = 'lazy'; s.append(im, el('i')); b.append(s, el('b', '', pick(w.title)), el('span', 'd', w.client)); return b; })); watch();
+}
+all('[data-lang]').forEach(b => b.onclick = () => { lang = b.dataset.lang; try { localStorage.setItem('wava-lang', lang); } catch { } words(); });
+
+/* ---------- covers move while they are on screen ---------- */
+const wake = b => { if (b.vid) return; const v = b.vid = el('video'); v.muted = v.loop = v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1; v.disableRemotePlayback = true; v.src = `../media/${b.dataset.id}-loop.mp4`; v.onplaying = () => v.classList.add('on'); const s = b.querySelector('.shot'); s.insertBefore(v, s.lastChild); v.play().catch(() => { }); };
 const rest = b => { const v = b.vid; if (!v) return; b.vid = null; v.pause(); v.removeAttribute('src'); v.load(); v.remove(); };
 const seen = calm || net.saveData ? null : new IntersectionObserver(es => es.forEach(e => e.isIntersecting && !$('player').open ? wake(e.target) : rest(e.target)), { threshold: .55 });
-const watch = () => seen && all('.film').forEach(b => { seen.unobserve(b); seen.observe(b); }); watch();
+function watch() { if (!seen) return; seen.disconnect(); all('.strip .film, .pair .film').forEach(b => seen.observe(b)); }
 
-/* the player: full quality first, the lighter file when the line cannot follow */
+/* ---------- the player: full quality first, the lighter file when the line cannot follow ---------- */
 const P = $('player'), V = $('v'); let id = '', light = !!(net.saveData || /2g|3g/.test(net.effectiveType || '') || (net.downlink && net.downlink < 3)), stall = 0, silent = false;
-const src = () => `../media/${id}${light ? '' : '-hd'}.mp4`, from = t => { V.src = src(); if (t) V.addEventListener('loadedmetadata', () => V.currentTime = t, { once: true }); V.play().catch(() => { }); };
+const src = () => `../media/${id}${light ? '' : '-hd'}.mp4`, from = at => { V.src = src(); if (at) V.addEventListener('loadedmetadata', () => V.currentTime = at, { once: true }); V.play().catch(() => { }); };
 V.addEventListener('waiting', () => { clearTimeout(stall); stall = setTimeout(() => { if (light || !P.open) return; light = true; from(V.currentTime); }, V.currentTime < .3 ? 6000 : 2500); });
 for (const e of ['playing', 'pause', 'emptied', 'ended']) V.addEventListener(e, () => clearTimeout(stall));
 function open(b) {
-  id = b.dataset.id; const c = all(`.film[data-id="${id}"]`)[0], t = c.querySelector('b').textContent; $('pt').textContent = t; V.poster = `../media/${id}.jpg`; V.setAttribute('aria-label', t);
-  $('pw').href = wa(`Bonjour Abdeldjalil, ${me ? `ici ${me}. J’aimerais` : 'j’aimerais'} une vidéo comme « ${t} » pour notre prochaine formation.`); $('pw').target = '_blank'; $('pw').rel = 'noopener';
-  all('.film').forEach(rest); P.showModal(); history.pushState({ p: 1 }, ''); from(+b.dataset.at || 0);
+  id = b.dataset.id; const n = all(`.film[data-id="${id}"]`)[0].querySelector('b').textContent; $('pt').textContent = n; V.poster = `../media/${id}.jpg`; V.setAttribute('aria-label', n);
+  $('pw').href = wa(t(me ? 'waLMe' : 'waL', { n: me, t: n })); $('pw').target = '_blank'; $('pw').rel = 'noopener'; all('.film').forEach(rest); P.showModal(); history.pushState({ p: 1 }, ''); from(+b.dataset.at || 0);
 }
 function shut(back) { if (!P.open) return; V.pause(); V.removeAttribute('src'); V.load(); P.close(); if (back && history.state?.p) { silent = true; history.back(); } watch(); }
-all('[data-id]').forEach(b => b.onclick = () => open(b)); $('close').onclick = () => shut(true); P.addEventListener('cancel', e => { e.preventDefault(); shut(true); });
-addEventListener('popstate', () => { if (silent) { silent = false; return; } shut(false); });
-addEventListener('hashchange', () => location.reload());
+document.addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) open(b); }); $('close').onclick = () => shut(true); P.addEventListener('cancel', e => { e.preventDefault(); shut(true); });
+addEventListener('popstate', () => { if (silent) { silent = false; return; } shut(false); }); addEventListener('hashchange', () => location.reload());
+
+words(); $('strip').scrollLeft = 0; requestAnimationFrame(() => $('strip').classList.add('snap')); // snapping starts once the order is final
+try { const shown = new Set(all('main [data-id]').map(b => b.dataset.id)), d = await (await fetch('../data/works.json', { cache: 'no-cache' })).json(); works = d.works.filter(w => !shown.has(w.id)).slice(0, 10); words(); } catch (e) { console.warn(e); }
 </script>
 </body>
 </html>
