@@ -1,5 +1,5 @@
-import { T } from './i18n.js?v=1798512568394';
-import { readLink, FIELDS, DOORS, doorOf } from './link.js?v=1798512568394';
+import { T } from './i18n.js?v=1798513083423';
+import { readLink, FIELDS, DOORS, doorOf } from './link.js?v=1798513083423';
 
 const $ = id => document.getElementById(id), P = $('player'), V = $('pVideo'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
@@ -117,7 +117,7 @@ function bill() { // the client's own screen
 function gl() { try { const c = document.createElement('canvas'); return !!c.getContext('webgl2'); } catch { return false; } }
 async function startCity() {
   if (!gl()) { $('drive').hidden = true; return; }
-  const { createCity } = await import('./city.js?v=1798512568394'); try { await document.fonts.load('700 40px Rubik'); if (lang === 'ar') await document.fonts.load('700 40px Rubik', 'ع'); } catch { }
+  const { createCity } = await import('./city.js?v=1798513083423'); try { await document.fonts.load('700 40px Rubik'); if (lang === 'ar') await document.fonts.load('700 40px Rubik', 'ع'); } catch { }
   let pool = D.works; if (me && !['all', 'agency'].includes(me.sector)) pool = [...D.works.filter(w => inSector(w, me.sector)), ...D.works.filter(w => !inSector(w, me.sector))];
   const w = pool.slice(0, 11); slotsData = [{ w: 540, h: 960, draw: bill }, ...w.map(x => ({ work: x, w: x.w, h: x.h, poster: at(x) + '.jpg', loop: x.loop === false ? null : at(x) + '-loop.mp4' }))];
   while (slotsData.length < 6 && w.length) slotsData.push({ ...slotsData[1 + (slotsData.length - 1) % w.length], again: true });
