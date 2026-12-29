@@ -1,5 +1,5 @@
-import { T } from './i18n.js?v=1798511673057';
-import { readLink, FIELDS, DOORS, doorOf } from './link.js?v=1798511673057';
+import { T } from './i18n.js?v=1798512109050';
+import { readLink, FIELDS, DOORS, doorOf } from './link.js?v=1798512109050';
 
 const $ = id => document.getElementById(id), P = $('player'), V = $('pVideo'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
@@ -48,8 +48,8 @@ function grid() {
   let cells = 0; const first = list.filter(w => (cells += w.w > w.h ? 2 : 1) <= 12), show = all || list.length - first.length < 2 ? list : first;
   $('grid').replaceChildren(...show.map((w, i) => {
     const b = el('button', 'work' + (w.w > w.h ? ' wide' : '')); b.type = 'button'; b.setAttribute('aria-label', `${t('play')}: ${pickL(w.title)}, ${who(w)}`);
-    const s = el('span', 'shot'), im = el('img'); im.src = at(w) + '.jpg'; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.width = w.w; im.height = w.h; s.append(im, el('i'));
-    b.append(s, el('span', 't', pickL(w.title)), el('span', 'c', w.more?.length ? `${who(w)}${lang === 'ar' ? '،' : ','} ${T[lang].films(reel(w).length)}` : who(w))); b.onclick = () => open(i); b.loop = w.loop === false ? '' : at(w) + '-loop.mp4'; b.shot = s; return b;
+    const s = el('span', 'shot'), im = el('img'); im.src = at(w) + '.jpg'; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.width = w.w; im.height = w.h; s.append(im, el('i')); if (w.more?.length) s.append(el('b', '', T[lang].films(reel(w).length)));
+    b.append(s, el('span', 't', pickL(w.title)), el('span', 'c', who(w))); b.onclick = () => open(i); b.loop = w.loop === false ? '' : at(w) + '-loop.mp4'; b.shot = s; return b;
   })); living();
   const m = $('more'); m.hidden = show.length === list.length; m.firstElementChild.textContent = t('more', { n: films(list) }); m.firstElementChild.onclick = () => { all = true; grid(); };
 }
@@ -117,7 +117,7 @@ function bill() { // the client's own screen
 function gl() { try { const c = document.createElement('canvas'); return !!c.getContext('webgl2'); } catch { return false; } }
 async function startCity() {
   if (!gl()) { $('drive').hidden = true; return; }
-  const { createCity } = await import('./city.js?v=1798511673057'); try { await document.fonts.load('700 40px Rubik'); if (lang === 'ar') await document.fonts.load('700 40px Rubik', 'ع'); } catch { }
+  const { createCity } = await import('./city.js?v=1798512109050'); try { await document.fonts.load('700 40px Rubik'); if (lang === 'ar') await document.fonts.load('700 40px Rubik', 'ع'); } catch { }
   let pool = D.works; if (me && !['all', 'agency'].includes(me.sector)) pool = [...D.works.filter(w => inSector(w, me.sector)), ...D.works.filter(w => !inSector(w, me.sector))];
   const w = pool.slice(0, 11); slotsData = [{ w: 540, h: 960, draw: bill }, ...w.map(x => ({ work: x, w: x.w, h: x.h, poster: at(x) + '.jpg', loop: x.loop === false ? null : at(x) + '-loop.mp4' }))];
   while (slotsData.length < 6 && w.length) slotsData.push({ ...slotsData[1 + (slotsData.length - 1) % w.length], again: true });

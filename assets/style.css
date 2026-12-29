@@ -105,6 +105,7 @@ html.driving,html.driving body{overflow:hidden;overscroll-behavior:none}
 .shot video.on{opacity:1}
 .shot i{position:absolute;inset-inline-start:14px;bottom:14px;width:52px;height:52px;border-radius:50%;background:var(--white);display:grid;place-items:center;transition:transform .16s}
 .shot i::after{content:"";border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #000;margin-left:4px}
+.shot b{position:absolute;top:12px;inset-inline-start:12px;background:rgba(0,0,0,.74);color:#fff;font-weight:600;font-size:14px;line-height:1;padding:8px 12px;border-radius:99px}
 .work:hover .shot i{transform:scale(1.14)}
 .work .t{display:block;font-weight:600;font-size:clamp(16px,1.25vw,20px);line-height:1.32;margin-top:12px}
 .work .c{display:block;color:#b0b0b0;font-size:15px;line-height:1.45;margin-top:3px}
@@ -244,6 +245,7 @@ html.driving,html.driving body{overflow:hidden;overscroll-behavior:none}
   .how li::before{margin:0;font-size:44px}
   .shot i{width:44px;height:44px;inset-inline-start:10px;bottom:10px}
   .shot i::after{border-width:8px 0 8px 13px}
+  .shot b{top:9px;inset-inline-start:9px;font-size:13px;padding:7px 10px}
   .card{flex-direction:column;align-items:stretch;gap:14px;padding-inline:18px}
   .acts .btn{flex:1;padding-inline:12px}
   .player[open]{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:14px;padding:10px 14px calc(16px + env(safe-area-inset-bottom));justify-items:center;align-items:end}
