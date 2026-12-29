@@ -14,9 +14,10 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch {
 const h = (tag, a = {}, ...kids) => { const e = document.createElement(tag); for (const k in a) { if (k === 'on') for (const ev in a.on) e.addEventListener(ev, a.on[ev]); else if (a[k] === true) e.setAttribute(k, ''); else if (a[k] !== false && a[k] != null) e.setAttribute(k, a[k]); } e.append(...kids.flat().filter(x => x != null && x !== false)); return e; };
 const sod = (t = Date.now()) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return +d; };
 const dayName = t => new Intl.DateTimeFormat('ar-DZ', { weekday: 'long', day: 'numeric', month: 'long', numberingSystem: 'latn' }).format(t);
-const due = () => db.clients.filter(c => c.due && c.due < sod() + DAY && !c.closed).sort((a, b) => a.due - b.due);
+const HOLD = { 'إنستغرام': Date.parse('2027-01-28T12:00:00+01:00') }; // Instagram stopped his messages until this day: nothing goes there before it
+const due = () => db.clients.filter(c => c.due && c.due < sod() + DAY && !c.closed && !(Date.now() < (HOLD[c.via] || 0))).sort((a, b) => (b.top ? 1 : 0) - (a.top ? 1 : 0) || a.due - b.due);
 const sentToday = () => db.clients.filter(c => c.log?.some(l => l[0] === 'first' && l[1] >= sod())).length;
-const linkOf = c => makeLink(base, c);
+const linkOf = c => c.link || makeLink(base, c);
 const count = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : n <= 10 ? `${n} ${few}` : `${n} ${many}`;
 const isMail = s => /@/.test(s || '');
 function phone(s) { let d = (s || '').replace(/[^\d+]/g, ''); if (d.startsWith('+')) d = d.slice(1); else if (d.startsWith('00')) d = d.slice(2); else if (/^0[5-7]\d{8}$/.test(d)) d = '213' + d.slice(1); return d.length >= 9 ? d : ''; }
